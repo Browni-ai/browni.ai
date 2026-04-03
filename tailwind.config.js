@@ -1,0 +1,65 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        brown: {
+          deep:   '#120602',
+          deeper: '#1A0A02',
+          dark:   '#3B1F0E',
+          mid:    '#4A2C17',
+          mid2:   '#2A1207',
+          light:  '#6B4226',
+        },
+        cream: {
+          DEFAULT: '#FDF6EC',
+          light:   '#FFFDF9',
+          warm:    '#F5EDE1',
+        },
+        gold: {
+          DEFAULT: '#C8860A',
+          light:   '#D4A017',
+        },
+      },
+      fontFamily: {
+        sans:    ['"DM Sans"', 'sans-serif'],
+        display: ['Sora', 'sans-serif'],
+        mono:    ['"DM Mono"', 'monospace'],
+      },
+      keyframes: {
+        fadeUp:       { from: { opacity: '0', transform: 'translateY(32px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        fadeIn:       { from: { opacity: '0' }, to: { opacity: '1' } },
+        blink:        { '0%,100%': { opacity: '1' }, '50%': { opacity: '0' } },
+        float:        { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-9px)' } },
+        pulse2:       { '0%,100%': { opacity: '1', transform: 'scale(1)' }, '50%': { opacity: '.7', transform: 'scale(1.06)' } },
+        shimmer:      { '0%': { backgroundPosition: '-200% center' }, '100%': { backgroundPosition: '200% center' } },
+        logoIn:       { '0%': { opacity: '0', transform: 'scale(.6) translateY(18px)' }, '70%': { transform: 'scale(1.06) translateY(0)' }, '100%': { opacity: '1', transform: 'scale(1) translateY(0)' } },
+        loadBar:      { from: { width: '0' }, to: { width: '100%' } },
+        checkPop:     { '0%': { transform: 'scale(0)' }, '60%': { transform: 'scale(1.25)' }, '100%': { transform: 'scale(1)' } },
+        gradFlow:     { '0%,100%': { backgroundPosition: '0% 50%' }, '50%': { backgroundPosition: '100% 50%' } },
+        slideInL:     { from: { opacity: '0', transform: 'translateX(-60px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
+        slideInR:     { from: { opacity: '0', transform: 'translateX(60px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
+        modalBgIn:    { from: { opacity: '0' }, to: { opacity: '1' } },
+        modalIn:      { from: { opacity: '0', transform: 'scale(0.86) translateY(22px)' }, to: { opacity: '1', transform: 'scale(1) translateY(0)' } },
+      },
+      animation: {
+        'fade-up':      'fadeUp .7s ease forwards',
+        'fade-in':      'fadeIn .7s ease forwards',
+        'blink':        'blink .5s step-end infinite',
+        'float':        'float 2.2s ease-in-out infinite',
+        'pulse2':       'pulse2 2s ease-in-out infinite',
+        'shimmer':      'shimmer .5s ease',
+        'logo-in':      'logoIn .85s ease both',
+        'load-bar':     'loadBar 2s ease forwards',
+        'check-pop':    'checkPop .4s ease both',
+        'grad-flow':    'gradFlow 4s ease infinite',
+        'slide-in-l':   'slideInL .7s ease forwards',
+        'slide-in-r':   'slideInR .7s ease forwards',
+        'modal-bg-in':  'modalBgIn .25s ease',
+        'modal-in':     'modalIn .32s cubic-bezier(0.34,1.48,0.64,1)',
+      },
+    },
+  },
+  plugins: [],
+}
