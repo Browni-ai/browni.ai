@@ -1,9 +1,12 @@
 import { useState, useEffect, useRef } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import Particles from "../components/Particles";
 import Reveal from "../components/Reveal";
 import { SERVICES } from "../data";
 
-export default function SvcDetailPage({ id, nav }) {
+export default function SvcDetailPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
   const s = SERVICES.find((x) => x.id === id) || SERVICES[0];
   const [ckVis, setCkVis] = useState(false);
   const ckRef = useRef(null);
@@ -94,7 +97,7 @@ export default function SvcDetailPage({ id, nav }) {
           <button
             className="btn-gold"
             style={{ fontSize: 16, padding: "16px 44px" }}
-            onClick={() => nav("contact")}
+            onClick={() => navigate("/contact")}
           >
             Book a Free AI Call →
           </button>

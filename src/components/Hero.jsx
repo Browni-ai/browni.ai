@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Particles from "../components/Particles";
 import Typer from "../components/Typer";
 
@@ -466,7 +467,8 @@ function VoiceCallModal({ onClose }) {
 }
 
 // ── Hero ───────────────────────────────────────────────────────────────────
-export default function Hero({ nav }) {
+export default function Hero() {
+  const navigate = useNavigate();
   const [ph, setPh] = useState(0);
   const [showModal, setShowModal] = useState(false);
 
@@ -537,7 +539,7 @@ export default function Hero({ nav }) {
             <button className="btn-gold px-3 py-2 rounded-3xl" style={{ fontSize: 16 }} onClick={() => setShowModal(true)}>
               Talk to AI Assistant
             </button>
-            <button className="btn-outline" style={{ fontSize: 16 }} onClick={() => nav("services")}>
+            <button className="btn-outline" style={{ fontSize: 16 }} onClick={() => navigate("/services")}>
               Explore Our Services
             </button>
           </div>

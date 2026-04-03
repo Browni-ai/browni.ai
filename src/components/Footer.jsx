@@ -1,6 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import { SERVICES } from "../data";
 
-export default function Footer({ nav }) {
+export default function Footer() {
+  const navigate = useNavigate();
+
   return (
     <footer className="bg-brown-deep pt-16 px-10 pb-8">
       <div className="max-w-[1200px] mx-auto">
@@ -17,7 +20,7 @@ export default function Footer({ nav }) {
           <div>
             <div className="font-display font-semibold text-xs text-gold tracking-[1.5px] mb-4">SERVICES</div>
             {SERVICES.slice(0, 4).map((s) => (
-              <div key={s.id} onClick={() => nav("svc", { id: s.id })} className="text-[13.5px] text-cream/50 mb-[10px] cursor-pointer hover:text-cream/75 transition-colors">
+              <div key={s.id} onClick={() => navigate(`/services/${s.id}`)} className="text-[13.5px] text-cream/50 mb-[10px] cursor-pointer hover:text-cream/75 transition-colors">
                 {s.name}
               </div>
             ))}
@@ -25,15 +28,15 @@ export default function Footer({ nav }) {
           <div>
             <div className="font-display font-semibold text-xs text-gold tracking-[1.5px] mb-4">MORE</div>
             {SERVICES.slice(4).map((s) => (
-              <div key={s.id} onClick={() => nav("svc", { id: s.id })} className="text-[13.5px] text-cream/50 mb-[10px] cursor-pointer hover:text-cream/75 transition-colors">
+              <div key={s.id} onClick={() => navigate(`/services/${s.id}`)} className="text-[13.5px] text-cream/50 mb-[10px] cursor-pointer hover:text-cream/75 transition-colors">
                 {s.name}
               </div>
             ))}
           </div>
           <div>
             <div className="font-display font-semibold text-xs text-gold tracking-[1.5px] mb-4">COMPANY</div>
-            {[["Case Studies", "case-studies"], ["Blog", "blog"], ["Contact", "contact"]].map(([l, p]) => (
-              <div key={p} onClick={() => nav(p)} className="text-[13.5px] text-cream/50 mb-[10px] cursor-pointer hover:text-cream/75 transition-colors">
+            {[["Case Studies", "/case-studies"], ["Blog", "/blog"], ["Contact", "/contact"]].map(([l, path]) => (
+              <div key={path} onClick={() => navigate(path)} className="text-[13.5px] text-cream/50 mb-[10px] cursor-pointer hover:text-cream/75 transition-colors">
                 {l}
               </div>
             ))}

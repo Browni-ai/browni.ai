@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 
 import GlobalStyles from "./components/GlobalStyles";
 import Cursor from "./components/Cursor";
@@ -13,14 +14,42 @@ import CaseStudiesPage from "./pages/CaseStudiesPage";
 import BlogPage from "./pages/BlogPage";
 import ContactPage from "./pages/ContactPage";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [pathname]);
+  return null;
+}
+
+function StickyContact() {
+  const navigate = useNavigate();
+  return (
+    <div className="fixed bottom-5 right-5" style={{ zIndex: 7000 }}>
+      <button
+        className="btn-gold p-3 rounded-xl"
+        style={{ boxShadow: "0 8px 28px rgba(200,134,10,.45)", fontSize: 14 }}
+        onClick={() => navigate("/contact")}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
   const [loaded, setLoaded] = useState(false);
-  const [pg, setPg] = useState({ name: "home", params: {} });
-
-  const nav = useCallback((name, params = {}) => {
-    setPg({ name, params });
-    setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 20);
-  }, []);
 
   return (
     <div className="min-h-screen font-sans">
@@ -30,47 +59,20 @@ export default function App() {
       {!loaded && <LoadingScreen onDone={() => setLoaded(true)} />}
 
       {loaded && (
-        <>
-          <Navbar nav={nav} page={pg.name} />
-
-          {pg.name === "home" && <HomePage nav={nav} />}
-          {pg.name === "services" && <ServicesPage nav={nav} />}
-          {pg.name === "svc" && <SvcDetailPage id={pg.params.id} nav={nav} />}
-          {pg.name === "case-studies" && <CaseStudiesPage nav={nav} />}
-          {pg.name === "blog" && <BlogPage />}
-          {pg.name === "contact" && <ContactPage />}
-
-          <Footer nav={nav} />
-
-          {/* Mobile sticky CTA */}
-          <div className="fixed bottom-5 right-5" style={{ zIndex: 7000 }}>
-            <button
-              className="btn-gold p-3 rounded-xl"
-              style={{
-                boxShadow: "0 8px 28px rgba(200,134,10,.45)",
-                fontSize: 14,
-              }}
-              onClick={() => nav("contact")}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                data-lucide="message-circle"
-                aria-hidden="true"
-                class="lucide lucide-message-circle w-6 h-6 text-brown-800"
-              >
-                <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
-              </svg>
-            </button>
-          </div>
-        </>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:id" element={<SvcDetailPage />} />
+            <Route path="/case-studies" element={<CaseStudiesPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+          </Routes>
+          <Footer />
+          <StickyContact />
+        </BrowserRouter>
       )}
     </div>
   );

@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useReveal } from "../hooks/useReveal";
 
-export default function SvcCard({ s, delay, nav }) {
+export default function SvcCard({ s, delay }) {
+  const navigate = useNavigate();
   const [ref, vis] = useReveal();
   const [hovered, setHovered] = useState(false);
 
@@ -25,7 +27,7 @@ export default function SvcCard({ s, delay, nav }) {
         }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        onClick={() => nav("svc", { id: s.id })}
+        onClick={() => navigate(`/services/${s.id}`)}
       >
         <div className="c-icon p-2 bg-[#FDF6EC] rounded-lg text-brown-dark">
           {s.icon}

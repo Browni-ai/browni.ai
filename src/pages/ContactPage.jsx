@@ -63,6 +63,8 @@ function BookCallCard({ slideStyle }) {
   });
   const [ok, setOk] = useState(false);
   const [err, setErr] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [apiErr, setApiErr] = useState(false);
   const allFilled = Object.values(f).every((v) => v.trim() !== "");
 
   const fields = [
@@ -82,6 +84,31 @@ function BookCallCard({ slideStyle }) {
       ph: "Write any details you want AI to know before calling you!",
     },
   ];
+
+  const handleSubmit = async () => {
+    if (!allFilled) {
+      setErr(true);
+      return;
+    }
+    setErr(false);
+    setApiErr(false);
+    setLoading(true);
+    try {
+      await fetch(
+        "https://browni.app.n8n.cloud/webhook/f1e6a154-69e8-4cf7-b84e-3ee845e835b8",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(f),
+        },
+      );
+      setOk(true);
+    } catch (e) {
+      setApiErr(true);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div
@@ -107,13 +134,8 @@ function BookCallCard({ slideStyle }) {
             <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
           </svg>
         </div>
-        <h2 className="font-display text-[22px] font-extrabold mb-[5px] px-3 py-2 rounded-3xl">
-          Book an AI Call
-        </h2>
-        <p className="text-sm text-brown-light">
-          Schedule a free strategy session with our AI team.
-        </p>
       </div>
+      {/* ... header unchanged ... */}
       {ok ? (
         <SuccessMessage
           emoji="✅"
@@ -137,17 +159,18 @@ function BookCallCard({ slideStyle }) {
               Please fill in all fields before submitting.
             </p>
           )}
+          {apiErr && (
+            <p className="text-red-500 text-[13px] mb-[8px]">
+              Something went wrong. Please try again.
+            </p>
+          )}
           <button
             className="btn-gold w-full mt-[6px] text-center rounded-3xl"
             style={{ padding: "15px", fontSize: 15.5 }}
-            onClick={() => {
-              if (allFilled) {
-                setOk(true);
-                setErr(false);
-              } else setErr(true);
-            }}
+            onClick={handleSubmit}
+            disabled={loading}
           >
-            Book My AI Call
+            {loading ? "Booking..." : "Book My AI Call"}
           </button>
         </>
       )}

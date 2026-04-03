@@ -3,7 +3,7 @@ import SvcCard from "../components/SvcCard";
 import CTABanner from "../components/CTabBanner";
 import { SERVICES } from "../data";
 
-export default function ServicesPage({ nav }) {
+export default function ServicesPage() {
   return (
     <div className="pt-[72px]">
       <div
@@ -20,10 +20,10 @@ export default function ServicesPage({ nav }) {
       </div>
       <section className="py-20 px-10 max-w-[1200px] mx-auto">
         <div className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-[22px]">
-          {SERVICES.map((s, i) => <SvcCard key={s.id} s={s} delay={i * 75} nav={nav} />)}
+          {SERVICES.map((s, i) => <SvcCard key={s.id} s={s} delay={i * 75} />)}
         </div>
       </section>
-      <CTABanner nav={nav} />
+      <CTABanner />
     </div>
   );
 }

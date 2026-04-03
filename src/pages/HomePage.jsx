@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import Hero from "../components/Hero";
 import Reveal from "../components/Reveal";
 import Particles from "../components/Particles";
@@ -8,10 +9,11 @@ import BlogCard from "../components/Blog";
 import { useReveal } from "../hooks/useReveal";
 import { SERVICES, CASE_STUDIES, BLOG_POSTS, VALUES } from "../data";
 
-export default function HomePage({ nav }) {
+export default function HomePage() {
+  const navigate = useNavigate();
   return (
     <div>
-      <Hero nav={nav} />
+      <Hero />
 
       {/* About */}
       <section className="py-[100px] px-10 max-w-[1200px] mx-auto">
@@ -33,7 +35,7 @@ export default function HomePage({ nav }) {
               automate workflows, enhance customer communication, generate
               compelling content, and unlock new revenue channels.
             </p>
-            <button className="btn-dark" onClick={() => nav("services")}>
+            <button className="btn-dark" onClick={() => navigate("/services")}>
               Explore Our Services →
             </button>
           </Reveal>
@@ -78,7 +80,7 @@ export default function HomePage({ nav }) {
           </Reveal>
           <div className="grid grid-cols-2 min-[901px]:grid-cols-4 gap-5">
             {SERVICES.map((s, i) => (
-              <SvcCard key={s.id} s={s} delay={i * 75} nav={nav} />
+              <SvcCard key={s.id} s={s} delay={i * 75} />
             ))}
           </div>
         </div>
@@ -101,7 +103,7 @@ export default function HomePage({ nav }) {
         </div>
       </section>
 
-      <CTABanner nav={nav} />
+      <CTABanner />
 
       {/* Case studies preview */}
       <section className="py-24 px-10 bg-cream-warm">
@@ -124,7 +126,7 @@ export default function HomePage({ nav }) {
                 Real Results, Real Businesses
               </h2>
             </div>
-            <button className="btn-dark" onClick={() => nav("case-studies")}>
+            <button className="btn-dark" onClick={() => navigate("/case-studies")}>
               View All Case Studies →
             </button>
           </Reveal>
@@ -156,7 +158,7 @@ export default function HomePage({ nav }) {
               AI Insights & Strategy
             </h2>
           </div>
-          <button className="btn-dark" onClick={() => nav("blog")}>
+          <button className="btn-dark" onClick={() => navigate("/blog")}>
             All Posts →
           </button>
         </Reveal>

@@ -1,9 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import Particles from "../components/Particles";
 import Reveal from "../components/Reveal";
 import CSCard from "../components/CsCard";
 import { CASE_STUDIES } from "../data";
 
-export default function CaseStudiesPage({ nav }) {
+export default function CaseStudiesPage() {
+  const navigate = useNavigate();
   return (
     <div className="pt-[72px]">
       <div
@@ -37,7 +39,7 @@ export default function CaseStudiesPage({ nav }) {
             <p className="text-[16.5px] mb-7" style={{ color: "rgba(253,246,236,.68)" }}>
               Book a free AI strategy call and let's find your highest-impact opportunity.
             </p>
-            <button className="btn-gold" onClick={() => nav("contact")}>
+            <button className="btn-gold" onClick={() => navigate("/contact")}>
               Book a Free AI Call
             </button>
           </div>
